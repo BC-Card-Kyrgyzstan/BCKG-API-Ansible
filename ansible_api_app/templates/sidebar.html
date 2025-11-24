@@ -1,0 +1,80 @@
+<!-- ======= Sidebar ======= -->
+{% load static %}
+
+<aside id="sidebar" class="sidebar">
+
+<ul class="sidebar-nav" id="sidebar-nav">
+    {% for service in services %}
+      {% if service.show %}
+        <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#service_{{service.service_id}}" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-menu-button-wide"></i>
+                <span>{{service.name}}</span>
+                <i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="service_{{service.service_id}}" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+                {% for sub_service in service.subservice_set.all %}
+                  {% if sub_service.url %}
+                    <li>
+                        <a href="{% url sub_service.url %}">
+                            <i class="bi bi-circle"></i><span>{{sub_service.name}}</span>
+                        </a>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+                {% for sub_service in service.journal_set.all %}
+                  {% if sub_service.show %}
+                    <li>
+                        <a href="{% url sub_service.url sub_service.service.service_id %}">
+                            <i class="bi bi-circle"></i><span>{{sub_service.name}}</span>
+                        </a>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+                {% for sub_service in service.subservice_set.all %}
+                <li>
+                  {% if sub_service.modal %}
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#sub_service_{{sub_service.id}}">
+                        <i class="bi bi-circle"></i><span>{{sub_service.name}}</span>
+                    </a>
+                  {% else %}
+                  {% endif %}
+                </li>
+                {% endfor %}
+                {% for registry in service.registry_set.all %}
+                  {% if registry.show %}
+                    <li>
+                      {% if registry.modal %}
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#registry_{{ registry.id }}">
+                            <i class="bi bi-circle"></i><span>{{registry.name}}</span>
+                        </a>
+                      {% else %}
+                      {% endif %}
+                    </li>
+                  {% endif %}
+                {% endfor %}
+            </ul>
+        </li><!-- End Components Nav -->
+      {% endif %}
+    {% endfor %}
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#instruction" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-menu-button-wide"></i>
+            <span>Инструкции пользователя</span>
+            <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="instruction" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+          {% for instruction in instructions %}
+            {% if instruction.show %}
+              <li>
+                <a href="{{ instruction.template.url }}" target="_blank"><i class="bi bi-circle"></i><span>{{ instruction.service.name }}</span></a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+</ul>
+
+</aside><!-- End Sidebar-->
+
+  <!-- for registry -->
