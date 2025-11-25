@@ -1,0 +1,52 @@
+# ===============================
+# Stage 1: Build Django app and collect static files
+# ===============================
+FROM python:3.13.2 AS django_build
+
+WORKDIR /app
+
+# Копируем зависимости
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копируем весь проект
+COPY . .
+
+# Указываем настройки Django
+ENV DJANGO_SETTINGS_MODULE=ansible_api_project.settings
+
+# Собираем статические файлы
+RUN python manage.py collectstatic --noinput
+
+# ===============================
+# Stage 2: Production Django container (runs Uvicorn)
+# ===============================
+FROM python:3.13.2 AS django_prod
+
+WORKDIR /app
+
+# Копируем зависимости
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копируем проект
+COPY . .
+
+# Копируем статические файлы из build stage
+COPY --from=django_build /app/staticfiles /app/staticfiles
+
+ENV DJANGO_SETTINGS_MODULE=ansible_api_project.settings
+
+# Запуск Django через Uvicorn
+CMD ["uvicorn", "ansible_api_project.asgi:application", "--host", "0.0.0.0", "--port", "8000"]
+
+# ===============================
+# Stage 3: Nginx container serving Django static files
+# ===============================
+FROM nginx:latest AS nginx_prod
+
+# Копируем nginx конфиг
+COPY nginx_prod.conf /etc/nginx/nginx.conf
+
+# Копируем статические файлы из django_build
+COPY --from=django_build /app/staticfiles /usr/share/nginx/html/static
