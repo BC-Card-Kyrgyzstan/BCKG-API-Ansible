@@ -129,4 +129,4 @@ STATICFILES_DIRS = [
 ]
 
 # (не обязательно сейчас, но нужно при деплое)
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = "app/staticfiles"
