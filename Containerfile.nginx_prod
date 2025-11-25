@@ -1,0 +1,8 @@
+# Use the official Nginx image as the base image
+FROM nginx:latest
+
+# Copy the Nginx configuration file to the container
+COPY nginx_prod.conf /etc/nginx/nginx.conf
+
+# Copy static files to the Nginx default directory
+# COPY staticfiles /usr/share/nginx/html/static
