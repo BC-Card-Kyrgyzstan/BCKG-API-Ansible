@@ -4,5 +4,8 @@ FROM nginx:latest
 # Copy the Nginx configuration file to the container
 COPY nginx_prod.conf /etc/nginx/nginx.conf
 
-# Copy static files to the Nginx default directory
-# COPY staticfiles /usr/share/nginx/html/static
+# Copy pre-collected static files (from Django container)
+COPY staticfiles /app/staticfiles
+
+# Permissions (optional but recommended)
+RUN chmod -R 755 /app/staticfiles
