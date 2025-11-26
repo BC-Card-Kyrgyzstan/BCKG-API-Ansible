@@ -21,6 +21,6 @@ from ansible_api_app.views import ManagePlaybooks
 
 urlpatterns = [
     path('', views.index, name="index"),
-    path('manage_playbooks', ManagePlaybooks.sync_playbooks, name="manage_playbooks"),
+    path('manage_playbooks', ManagePlaybooks.sync_playbooks, name="sync_playbooks"),
     path('playbooks_list', ManagePlaybooks.playbooks_list, name="playbooks_list"),
 ]

@@ -130,3 +130,11 @@ STATICFILES_DIRS = [
 
 # (не обязательно сейчас, но нужно при деплое)
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://10.10.200.145",
+    "http://localhost",
+    "http://127.0.0.1",
+    "http://10.10.110.40",
+]
+
