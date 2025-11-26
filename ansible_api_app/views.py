@@ -18,7 +18,7 @@ class ManagePlaybooks:
         for pb_name in pb_list:
             Playbook.objects.update_or_create(name=pb_name)
         print("syncronizing is completed")
-        return redirect("playbook_list")
+        return redirect("playbooks_list")
 
     @staticmethod
     def playbooks_list(request):
