@@ -2,12 +2,14 @@ from django.shortcuts import render
 import requests
 from .models import Playbook
 from django.shortcuts import render, redirect
+from django.http import HttpResponse
 
 def index(request):
     return render(request, 'index.html')
 
 class ManagePlaybooks:
     playbooks_update_api = "http://10.10.200.147:5000/playbooks"
+    playbook_run_api = "http://10.10.200.147:5000/"
     @staticmethod
     def sync_playbooks(request):
         print("syncronizing is started")
@@ -29,8 +31,15 @@ class ManagePlaybooks:
     
     @staticmethod
     def playbook_run(request, pb_name):
+        url = ManagePlaybooks.playbook_run_api + pb_name
+        try:
+            response = requests.get(url, timeout=30)
+            response.raise_for_status()
+        except Exception as e:
+            return HttpResponse(f"Ошибка запуска плейбука: {e}", status=500)
         data = {
-            "status": "OK",
-            "pb_name": pb_name
+            "status": response.status,
+            "pb_name": response.rc,
+            "result": response.result
         }
         return render(request, "playbook_run_result.html", data)
