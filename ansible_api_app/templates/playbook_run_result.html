@@ -13,8 +13,29 @@
           <div class="card-body">
 
             <h5 class="card-title">Playbook run result</h5>
-            <p> {{ status }}</p>
-            <p> {{ result }}</p>
+            <table>
+                <caption>Status: {{ status }}</caption>
+                <thead>
+                    <tr>
+                        <th>Host</th>
+                        <th>Disk</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for host, disks in result.items %}
+                        {% for mount, usage in disks.items %}
+                        <tr>
+                            {% if forloop.first %}
+                                <td rowspan="{{ disks|length }}">{{ host }}</td>
+                            {% endif %}
+                            <td>{{ mount }}</td>
+                            <td>{{ usage }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
           </div>
         </div>
 
