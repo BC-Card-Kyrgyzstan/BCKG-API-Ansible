@@ -37,9 +37,9 @@ class ManagePlaybooks:
             response.raise_for_status()
             response_json = response.json()
             data = {
-                "status": response_json.status,
-                "pb_name": response_json.rc,
-                "result": response_json.result
+                "status": response_json["status"],
+                "pb_name": pb_name,
+                "result": response_json["result"]
                 }
         except Exception as e:
             return HttpResponse(f"Ошибка запуска плейбука: {e}", status=500)
