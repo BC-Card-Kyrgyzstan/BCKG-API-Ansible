@@ -20,6 +20,7 @@
                 <tr>
                   <th style="width: 50px;">#</th>
                   <th>Playbook Name</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -27,6 +28,11 @@
                 <tr>
                   <td>{{ forloop.counter }}</td>
                   <td>{{ pb.name }}</td>
+                  <td>
+                    <a href="{% url 'playbook_run' pb.name %}" class="btn btn-success btn-sm">
+                      <i class="bi bi-play-fill"></i> Run
+                    </a>
+                  </td>
                 </tr>
                 {% empty %}
                 <tr>

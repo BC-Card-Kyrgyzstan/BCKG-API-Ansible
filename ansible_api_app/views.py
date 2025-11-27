@@ -26,3 +26,11 @@ class ManagePlaybooks:
         playbooks = Playbook.objects.all().order_by("name")
         print("getting playbooks from DB is completed")
         return render(request, "playbooks_list.html", {"playbooks": playbooks})
+    
+    @staticmethod
+    def playbook_run(request, pb_name):
+        data = {
+            "status": "OK",
+            "pb_name": pb_name
+        }
+        return render(request, "playbook_run_result.html", data)

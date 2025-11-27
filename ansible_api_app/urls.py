@@ -23,4 +23,5 @@ urlpatterns = [
     path('', views.index, name="index"),
     path('manage_playbooks', ManagePlaybooks.sync_playbooks, name="manage_playbooks"),
     path('playbooks_list', ManagePlaybooks.playbooks_list, name="playbooks_list"),
+    path('playbook_run/<str:pb_name>', ManagePlaybooks.playbook_run, name="playbook_run"),
 ]
