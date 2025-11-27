@@ -35,11 +35,12 @@ class ManagePlaybooks:
         try:
             response = requests.get(url, timeout=30)
             response.raise_for_status()
+            response_json = response.json()
+            data = {
+                "status": response_json.status,
+                "pb_name": response_json.rc,
+                "result": response_json.result
+                }
         except Exception as e:
             return HttpResponse(f"Ошибка запуска плейбука: {e}", status=500)
-        data = {
-            "status": response.status,
-            "pb_name": response.rc,
-            "result": response.result
-        }
         return render(request, "playbook_run_result.html", data)
