@@ -14,7 +14,19 @@
 
             <h5 class="card-title">Playbook run result</h5>
             <h5 class="card-title">{{ pb_name }}</h5>
-            {{ data | json_script:"playbook_json" }}
+            {{ result | json_script:"playbook_json" }}
+            <pre id="json-output"
+                style="
+                background:#f8f9fa;
+                color:#212529;
+                padding:15px;
+                border:1px solid #ddd;
+                border-radius:8px;
+                white-space:pre-wrap;
+                word-break:break-word;
+                font-size:14px;
+                ">
+            </pre>
             <script>
                 document.addEventListener("DOMContentLoaded", function() {
                     let raw = JSON.parse(
