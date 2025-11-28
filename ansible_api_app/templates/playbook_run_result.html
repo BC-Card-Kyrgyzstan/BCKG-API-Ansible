@@ -13,29 +13,18 @@
           <div class="card-body">
 
             <h5 class="card-title">Playbook run result</h5>
-            <table>
-                <caption>Status: {{ status }}</caption>
-                <thead>
-                    <tr>
-                        <th>Host</th>
-                        <th>Disk</th>
-                        <th>Usage</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for host, disks in result.items %}
-                        {% for mount, usage in disks.items %}
-                        <tr>
-                            {% if forloop.first %}
-                                <td rowspan="{{ disks|length }}">{{ host }}</td>
-                            {% endif %}
-                            <td>{{ mount }}</td>
-                            <td>{{ usage }}</td>
-                        </tr>
-                        {% endfor %}
-                    {% endfor %}
-                </tbody>
-            </table>
+            <h5 class="card-title">{{ pb_name }}</h5>
+            {{ result|json_script:"playbook_json" }}
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    let raw = JSON.parse(
+                        document.getElementById("playbook_json").textContent
+                    );
+
+                    document.getElementById("json-output").textContent =
+                        JSON.stringify(raw, null, 4);
+                });
+            </script>
           </div>
         </div>
 
